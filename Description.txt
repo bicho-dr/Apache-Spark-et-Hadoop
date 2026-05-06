@@ -1,0 +1,1152 @@
+### URL ###
+http://127.0.0.1:8888/lab?token=43174f4f3e79236137e7e6ab4917e2e1e3993d4a39df454c 
+
+text = ["Hello Spark Wordcount!", "Hello Hadoop Also :)"]
+
+rdd = sc.parallelize(text)
+
+words = rdd.flatMap(lambda line: line.split(" "))
+pairs = words.map(lambda w: (w, 1))
+counts = pairs.reduceByKey(lambda a, b: a + b)
+
+counts.collect()
+
+
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+""""""""""""""""""0000000000000000000000000000000000000000000000000000000""""""""""""""""""
+
+Microsoft Windows [Version 10.0.26100.2033]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Admin>docker start hadoop-master hadoop-worker1 hadoop-worker2
+Error response from daemon: No such container: hadoop-master
+Error response from daemon: No such container: hadoop-worker1
+Error response from daemon: No such container: hadoop-worker2
+Error: failed to start containers: hadoop-master, hadoop-worker1, hadoop-worker2
+
+C:\Users\Admin>docker exec -it hadoop-master bash
+Error response from daemon: No such container: hadoop-master
+
+C:\Users\Admin>./start-hadoop.sh
+'.' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Admin>jpsdocker ps -a
+'jpsdocker' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\Users\Admin>docker ps -a
+CONTAINER ID   IMAGE                    COMMAND                  CREATED        STATUS                      PORTS     NAMES
+9cc814d8fd63   cassandra                "docker-entrypoint.s…"   26 hours ago   Exited (143) 24 hours ago             mon-cassandra
+0c6daeb625e8   kalilinux/kali-rolling   "/bin/bash"              35 hours ago   Exited (0) 33 hours ago               magical_mahavira
+13e193e0a905   python:3.9               "sh -c 'pip install …"   8 days ago     Exited (137) 7 days ago               tp04-sensor-1
+a0459efb1bad   python:3.9               "sh -c 'pip install …"   8 days ago     Exited (137) 7 days ago               tp04-server-1
+c99f5ab27d4e   eclipse-mosquitto        "/docker-entrypoint.…"   8 days ago     Exited (0) 7 days ago                 mqtt
+beb2786e2808   ubuntu                   "bash"                   2 weeks ago    Exited (0) 2 weeks ago                vigilant_diffie
+75312b3ad3b8   hello-world              "/hello"                 2 weeks ago    Exited (0) 2 weeks ago                vigilant_darwin
+03ac899118cf   hello-world              "/hello"                 3 weeks ago    Exited (0) 3 weeks ago                zealous_shockley
+
+C:\Users\Admin>D:
+
+D:\>cd D:\Big data 02\Tp09_Final
+
+D:\Big data 02\Tp09_Final>git clone https://github.com/big-data-europe/docker-hadoop.git
+Cloning into 'docker-hadoop'...
+remote: Enumerating objects: 539, done.
+remote: Counting objects: 100% (189/189), done.
+remote: Compressing objects: 100% (23/23), done.
+remote: Total 539 (delta 169), reused 166 (delta 166), pack-reused 350 (from 1)
+Receiving objects: 100% (539/539), 108.00 KiB | 635.00 KiB/s, done.
+Resolving deltas: 100% (251/251), done.
+
+D:\Big data 02\Tp09_Final>cd docker-hadoop
+
+D:\Big data 02\Tp09_Final\docker-hadoop>docker-compose up -d
+time="2026-04-30T21:44:19+01:00" level=warning msg="D:\\Big data 02\\Tp09_Final\\docker-hadoop\\docker-compose.yml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+[+] Running 10/10
+ ✔ nodemanager1 Pulled                                                        4.3s
+   ✔ 50dda04de8a9 Pull complete                                               0.6s
+   ✔ beaa171f32f6 Pull complete                                               0.7s
+ ✔ historyserver Pulled                                                       5.7s
+   ✔ 0991d53828a1 Pull complete                                               0.7s
+   ✔ 13b908760168 Pull complete                                               1.0s
+   ✔ b2dc88cebe05 Pull complete                                               0.5s
+ ✔ resourcemanager Pulled                                                     3.6s
+   ✔ b04394ddb35d Pull complete                                               0.5s
+   ✔ b0d764123f3e Pull complete                                               0.4s
+[+] Running 9/9
+ ✔ Network docker-hadoop_default                Created                       0.1s
+ ✔ Volume "docker-hadoop_hadoop_namenode"       Created                       0.0s
+ ✔ Volume "docker-hadoop_hadoop_datanode"       Created                       0.0s
+ ✔ Volume "docker-hadoop_hadoop_historyserver"  Created                       0.0s
+ ✔ Container historyserver                      Started                       2.2s
+ ✔ Container nodemanager                        St...                         2.0s
+ ✔ Container namenode                           Start...                      2.3s
+ ✔ Container datanode                           Start...                      2.0s
+ ✔ Container resourcemanager                    Started                       2.0s
+
+D:\Big data 02\Tp09_Final\docker-hadoop>docker ps
+CONTAINER ID   IMAGE                                                    COMMAND                  CREATED          STATUS                             PORTS                                            NAMES
+c595e8743e74   bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8          "/entrypoint.sh /run…"   15 seconds ago   Up 13 seconds (health: starting)   9864/tcp                                         datanode
+3033bba5c95a   bde2020/hadoop-resourcemanager:2.0.0-hadoop3.2.1-java8   "/entrypoint.sh /run…"   15 seconds ago   Up 13 seconds (health: starting)   8088/tcp                                         resourcemanager
+6a6ff623d0df   bde2020/hadoop-historyserver:2.0.0-hadoop3.2.1-java8     "/entrypoint.sh /run…"   15 seconds ago   Up 13 seconds (health: starting)   8188/tcp                                         historyserver
+e1e1739ec362   bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8          "/entrypoint.sh /run…"   15 seconds ago   Up 13 seconds (health: starting)   0.0.0.0:9000->9000/tcp, 0.0.0.0:9870->9870/tcp   namenode
+6195fdad6b9f   bde2020/hadoop-nodemanager:2.0.0-hadoop3.2.1-java8       "/entrypoint.sh /run…"   15 seconds ago   Up 13 seconds (health: starting)   8042/tcp                                         nodemanager
+
+D:\Big data 02\Tp09_Final\docker-hadoop>docker exec -it namenode bash
+root@e1e1739ec362:/# jps
+420 NameNode
+569 Jps
+root@e1e1739ec362:/# hdfs dfs -ls /
+Found 1 items
+drwxr-xr-x   - root supergroup          0 2026-04-30 20:44 /rmstate
+root@e1e1739ec362:/# nano file1.txt
+bash: nano: command not found
+root@e1e1739ec362:/# echo -e "Hello Spark Wordcount!\nHello Hadoop Also :)" > file1.txt
+bash: !\nHello: event not found
+root@e1e1739ec362:/# echo -e 'Hello Spark Wordcount!\nHello Hadoop Also :)' > file1.txt
+root@e1e1739ec362:/# cat file1.txt
+Hello Spark Wordcount!
+Hello Hadoop Also :)
+root@e1e1739ec362:/# hdfs dfs -put file1.txt /
+2026-04-30 20:51:32,354 INFO sasl.SaslDataTransferClient: SASL encryption trust check: localHostTrusted = false, remoteHostTrusted = false
+root@e1e1739ec362:/# hdfs dfs -ls /
+Found 2 items
+-rw-r--r--   3 root supergroup         44 2026-04-30 20:51 /file1.txt
+drwxr-xr-x   - root supergroup          0 2026-04-30 20:44 /rmstate
+root@e1e1739ec362:/# spark-shell
+bash: spark-shell: command not found
+root@e1e1739ec362:/# exit
+exit
+
+D:\Big data 02\Tp09_Final\docker-hadoop>docker ps
+CONTAINER ID   IMAGE                                                    COMMAND                  CREATED          STATUS                    PORTS                                            NAMES
+c595e8743e74   bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8          "/entrypoint.sh /run…"   10 minutes ago   Up 10 minutes (healthy)   9864/tcp                                         datanode
+3033bba5c95a   bde2020/hadoop-resourcemanager:2.0.0-hadoop3.2.1-java8   "/entrypoint.sh /run…"   10 minutes ago   Up 10 minutes (healthy)   8088/tcp                                         resourcemanager
+6a6ff623d0df   bde2020/hadoop-historyserver:2.0.0-hadoop3.2.1-java8     "/entrypoint.sh /run…"   10 minutes ago   Up 10 minutes (healthy)   8188/tcp                                         historyserver
+e1e1739ec362   bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8          "/entrypoint.sh /run…"   10 minutes ago   Up 10 minutes (healthy)   0.0.0.0:9000->9000/tcp, 0.0.0.0:9870->9870/tcp   namenode
+6195fdad6b9f   bde2020/hadoop-nodemanager:2.0.0-hadoop3.2.1-java8       "/entrypoint.sh /run…"   10 minutes ago   Up 10 minutes (healthy)   8042/tcp                                         nodemanager
+
+D:\Big data 02\Tp09_Final\docker-hadoop>cd ..
+
+D:\Big data 02\Tp09_Final>rmdir /s /q docker-hadoop
+
+D:\Big data 02\Tp09_Final>git clone https://github.com/big-data-europe/spark-docker.git
+Cloning into 'spark-docker'...
+remote: Repository not found.
+fatal: repository 'https://github.com/big-data-europe/spark-docker.git/' not found
+
+D:\Big data 02\Tp09_Final>cd spark-docker
+The system cannot find the path specified.
+
+D:\Big data 02\Tp09_Final>docker-compose up -d
+no configuration file provided: not found
+
+D:\Big data 02\Tp09_Final>git clone https://github.com/big-data-europe/docker-hadoop-spark-workshop.git
+Cloning into 'docker-hadoop-spark-workshop'...
+remote: Repository not found.
+fatal: repository 'https://github.com/big-data-europe/docker-hadoop-spark-workshop.git/' not found
+
+D:\Big data 02\Tp09_Final>docker pull jupyter/pyspark-notebook
+Using default tag: latest
+latest: Pulling from jupyter/pyspark-notebook
+4f4fb700ef54: Pull complete
+31973ea82470: Pull complete
+9a6a202f62a6: Pull complete
+d19266e0cb17: Pull complete
+822c4cbcf6a6: Pull complete
+1f9ad23c07ac: Pull complete
+964fc3e4ff9f: Pull complete
+de2cdd875fa8: Pull complete
+d25166dcdc7b: Pull complete
+a30f89a0af6c: Pull complete
+2c4c69587ee4: Pull complete
+75d33599f5f2: Pull complete
+abaa8376a650: Pull complete
+aa099bb9e49a: Pull complete
+088f11eb1e74: Pull complete
+77e45ee945dc: Pull complete
+ef8373d600b0: Pull complete
+5689442fd4e1: Pull complete
+734ea0c3d94e: Pull complete
+05c5a5d9ae5f: Pull complete
+fd92c719666c: Pull complete
+467e20fcd668: Pull complete
+dc42adc7eb73: Pull complete
+7c128e9d2ddd: Pull complete
+7024bb03412a: Pull complete
+96ee7e4439c7: Pull complete
+9a165b6e9dc7: Pull complete
+691924032e73: Pull complete
+80782ae10995: Pull complete
+a21a167f7127: Pull complete
+aece8493d397: Pull complete
+Digest: sha256:58377aaa152b741e244f201679f96d909a024ea337088cc276b0ee32ab3f076f
+Status: Downloaded newer image for jupyter/pyspark-notebook:latest
+docker.io/jupyter/pyspark-notebook:latest
+
+D:\Big data 02\Tp09_Final>docker run -it -p 8888:8888 jupyter/pyspark-notebook
+Entered start.sh with args: jupyter lab
+Running hooks in: /usr/local/bin/start-notebook.d as uid: 1000 gid: 100
+Done running hooks in: /usr/local/bin/start-notebook.d
+Running hooks in: /usr/local/bin/before-notebook.d as uid: 1000 gid: 100
+Sourcing shell script: /usr/local/bin/before-notebook.d/spark-config.sh
+Done running hooks in: /usr/local/bin/before-notebook.d
+Executing the command: jupyter lab
+[I 2026-05-01 02:05:02.826 ServerApp] Package jupyterlab took 0.0000s to import
+[I 2026-05-01 02:05:02.935 ServerApp] Package jupyter_lsp took 0.1080s to import
+[W 2026-05-01 02:05:02.935 ServerApp] A `_jupyter_server_extension_points` function was not found in jupyter_lsp. Instead, a `_jupyter_server_extension_paths` function was found and will be used for now. This function name will be deprecated in future releases of Jupyter Server.
+[I 2026-05-01 02:05:02.941 ServerApp] Package jupyter_server_mathjax took 0.0048s to import
+[I 2026-05-01 02:05:02.975 ServerApp] Package jupyter_server_terminals took 0.0326s to import
+[I 2026-05-01 02:05:03.127 ServerApp] Package jupyterlab_git took 0.1517s to import
+[I 2026-05-01 02:05:03.158 ServerApp] Package nbclassic took 0.0300s to import
+[W 2026-05-01 02:05:03.178 ServerApp] A `_jupyter_server_extension_points` function was not found in nbclassic. Instead, a `_jupyter_server_extension_paths` function was found and will be used for now. This function name will be deprecated in future releases of Jupyter Server.
+[I 2026-05-01 02:05:03.179 ServerApp] Package nbdime took 0.0000s to import
+[I 2026-05-01 02:05:03.179 ServerApp] Package notebook took 0.0000s to import
+[I 2026-05-01 02:05:03.186 ServerApp] Package notebook_shim took 0.0000s to import
+[W 2026-05-01 02:05:03.187 ServerApp] A `_jupyter_server_extension_points` function was not found in notebook_shim. Instead, a `_jupyter_server_extension_paths` function was found and will be used for now. This function name will be deprecated in future releases of Jupyter Server.
+[I 2026-05-01 02:05:03.194 ServerApp] jupyter_lsp | extension was successfully linked.
+[I 2026-05-01 02:05:03.200 ServerApp] jupyter_server_mathjax | extension was successfully linked.
+[I 2026-05-01 02:05:03.204 ServerApp] jupyter_server_terminals | extension was successfully linked.
+[I 2026-05-01 02:05:03.211 ServerApp] jupyterlab | extension was successfully linked.
+[I 2026-05-01 02:05:03.211 ServerApp] jupyterlab_git | extension was successfully linked.
+[I 2026-05-01 02:05:03.217 ServerApp] nbclassic | extension was successfully linked.
+[I 2026-05-01 02:05:03.217 ServerApp] nbdime | extension was successfully linked.
+[I 2026-05-01 02:05:03.223 ServerApp] notebook | extension was successfully linked.
+[I 2026-05-01 02:05:03.227 ServerApp] Writing Jupyter server cookie secret to /home/jovyan/.local/share/jupyter/runtime/jupyter_cookie_secret
+[I 2026-05-01 02:05:04.376 ServerApp] notebook_shim | extension was successfully linked.
+[I 2026-05-01 02:05:04.462 ServerApp] notebook_shim | extension was successfully loaded.
+[I 2026-05-01 02:05:04.465 ServerApp] jupyter_lsp | extension was successfully loaded.
+[I 2026-05-01 02:05:04.466 ServerApp] jupyter_server_mathjax | extension was successfully loaded.
+[I 2026-05-01 02:05:04.468 ServerApp] jupyter_server_terminals | extension was successfully loaded.
+[I 2026-05-01 02:05:04.473 LabApp] JupyterLab extension loaded from /opt/conda/lib/python3.11/site-packages/jupyterlab
+[I 2026-05-01 02:05:04.473 LabApp] JupyterLab application directory is /opt/conda/share/jupyter/lab
+[I 2026-05-01 02:05:04.474 LabApp] Extension Manager is 'pypi'.
+[I 2026-05-01 02:05:04.478 ServerApp] jupyterlab | extension was successfully loaded.
+[I 2026-05-01 02:05:04.484 ServerApp] jupyterlab_git | extension was successfully loaded.
+
+  _   _          _      _
+ | | | |_ __  __| |__ _| |_ ___
+ | |_| | '_ \/ _` / _` |  _/ -_)
+  \___/| .__/\__,_\__,_|\__\___|
+       |_|
+
+Read the migration plan to Notebook 7 to learn about the new features and the actions to take if you are using extensions.
+
+https://jupyter-notebook.readthedocs.io/en/latest/migrate_to_notebook7.html
+
+Please note that updating to Notebook 7 might break some of your extensions.
+
+[I 2026-05-01 02:05:04.514 ServerApp] nbclassic | extension was successfully loaded.
+[I 2026-05-01 02:05:04.759 ServerApp] nbdime | extension was successfully loaded.
+[I 2026-05-01 02:05:04.763 ServerApp] notebook | extension was successfully loaded.
+[I 2026-05-01 02:05:04.764 ServerApp] Serving notebooks from local directory: /home/jovyan
+[I 2026-05-01 02:05:04.764 ServerApp] Jupyter Server 2.8.0 is running at:
+[I 2026-05-01 02:05:04.764 ServerApp] http://52738ca07e7b:8888/lab?token=43174f4f3e79236137e7e6ab4917e2e1e3993d4a39df454c
+[I 2026-05-01 02:05:04.764 ServerApp]     http://127.0.0.1:8888/lab?token=43174f4f3e79236137e7e6ab4917e2e1e3993d4a39df454c
+[I 2026-05-01 02:05:04.766 ServerApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+[C 2026-05-01 02:05:04.772 ServerApp]
+
+    To access the server, open this file in a browser:
+        file:///home/jovyan/.local/share/jupyter/runtime/jpserver-7-open.html
+    Or copy and paste one of these URLs:
+        http://52738ca07e7b:8888/lab?token=43174f4f3e79236137e7e6ab4917e2e1e3993d4a39df454c
+        http://127.0.0.1:8888/lab?token=43174f4f3e79236137e7e6ab4917e2e1e3993d4a39df454c
+[I 2026-05-01 02:05:06.522 ServerApp] Skipped non-installed server(s): bash-language-server, dockerfile-language-server-nodejs, javascript-typescript-langserver, jedi-language-server, julia-language-server, pyright, python-language-server, python-lsp-server, r-languageserver, sql-language-server, texlab, typescript-language-server, unified-language-server, vscode-css-languageserver-bin, vscode-html-languageserver-bin, vscode-json-languageserver-bin, yaml-language-server
+0.01s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[W 2026-05-01 02:11:21.672 LabApp] The extension "nbdime-jupyterlab" is outdated.
+
+[I 2026-05-01 02:11:21.672 LabApp] Build is up to date
+[I 2026-05-01 02:11:29.923 ServerApp] Kernel started: 13c69650-3ebf-41d5-bbff-73de8d798656
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[I 2026-05-01 02:11:30.602 ServerApp] Connecting to kernel 13c69650-3ebf-41d5-bbff-73de8d798656.
+[I 2026-05-01 02:11:30.621 ServerApp] Connecting to kernel 13c69650-3ebf-41d5-bbff-73de8d798656.
+[I 2026-05-01 02:11:30.640 ServerApp] Connecting to kernel 13c69650-3ebf-41d5-bbff-73de8d798656.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/05/01 02:16:33 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[I 2026-05-01 06:17:35.435 ServerApp] Starting buffering for 13c69650-3ebf-41d5-bbff-73de8d798656:32355e4b-9cb3-4872-97c0-8e1b3d88ac28
+[I 2026-05-01 09:31:37.601 ServerApp] Connecting to kernel 13c69650-3ebf-41d5-bbff-73de8d798656.
+[I 2026-05-01 09:31:37.812 ServerApp] Starting buffering for 13c69650-3ebf-41d5-bbff-73de8d798656:56dde08d-fe63-47f3-bb8a-e6701b50a439
+[I 2026-05-01 09:31:38.073 ServerApp] Connecting to kernel 13c69650-3ebf-41d5-bbff-73de8d798656.
+[W 2026-05-01 09:31:38.595 LabApp] The extension "nbdime-jupyterlab" is outdated.
+
+[I 2026-05-01 09:31:38.595 LabApp] Build is up to date
+26/05/01 09:33:08 WARN SparkSession: Using an existing Spark session; only runtime SQL configurations will take effect.
+26/05/01 09:33:08 WARN TextSocketSourceProvider: The socket source should not be used for production applications! It does not support recovery.
+26/05/01 09:33:09 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-5c187c85-a724-4ee6-b51e-bd614e128ef5. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/05/01 09:33:09 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/05/01 09:33:09 ERROR MicroBatchExecution: Query [id = ca591868-06a7-4f32-aa09-be2c7e1df9d8, runId = 7d4a40b4-ded5-4a63-9265-55a70446d199] terminated with error
+java.net.ConnectException: Connection refused
+        at java.base/sun.nio.ch.Net.connect0(Native Method)
+        at java.base/sun.nio.ch.Net.connect(Net.java:579)
+        at java.base/sun.nio.ch.Net.connect(Net.java:568)
+        at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:593)
+        at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+        at java.base/java.net.Socket.connect(Socket.java:633)
+        at java.base/java.net.Socket.connect(Socket.java:583)
+        at java.base/java.net.Socket.<init>(Socket.java:507)
+        at java.base/java.net.Socket.<init>(Socket.java:287)
+        at org.apache.spark.sql.execution.streaming.sources.TextSocketMicroBatchStream.initialize(TextSocketMicroBatchStream.scala:71)
+        at org.apache.spark.sql.execution.streaming.sources.TextSocketMicroBatchStream.planInputPartitions(TextSocketMicroBatchStream.scala:117)
+        at org.apache.spark.sql.execution.datasources.v2.MicroBatchScanExec.inputPartitions$lzycompute(MicroBatchScanExec.scala:46)
+        at org.apache.spark.sql.execution.datasources.v2.MicroBatchScanExec.inputPartitions(MicroBatchScanExec.scala:46)
+        at org.apache.spark.sql.execution.datasources.v2.DataSourceV2ScanExecBase.supportsColumnar(DataSourceV2ScanExecBase.scala:179)
+        at org.apache.spark.sql.execution.datasources.v2.DataSourceV2ScanExecBase.supportsColumnar$(DataSourceV2ScanExecBase.scala:175)
+        at org.apache.spark.sql.execution.datasources.v2.MicroBatchScanExec.supportsColumnar(MicroBatchScanExec.scala:29)
+        at org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy.apply(DataSourceV2Strategy.scala:157)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$1(QueryPlanner.scala:63)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:491)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.execution.QueryExecution$.createSparkPlan(QueryExecution.scala:496)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$sparkPlan$1(QueryExecution.scala:171)
+        at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:138)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:219)
+        at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:219)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:218)
+        at org.apache.spark.sql.execution.QueryExecution.sparkPlan$lzycompute(QueryExecution.scala:171)
+        at org.apache.spark.sql.execution.QueryExecution.sparkPlan(QueryExecution.scala:164)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executedPlan$1(QueryExecution.scala:186)
+        at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:138)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:219)
+        at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:219)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:218)
+        at org.apache.spark.sql.execution.QueryExecution.executedPlan$lzycompute(QueryExecution.scala:186)
+        at org.apache.spark.sql.execution.QueryExecution.executedPlan(QueryExecution.scala:179)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$15(MicroBatchExecution.scala:720)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:708)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249)
+        at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289)
+        at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+        at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211)
+[I 2026-05-01 09:34:13.945 ServerApp] Starting buffering for 13c69650-3ebf-41d5-bbff-73de8d798656:f38c4b55-b314-41a6-b1d1-5b40e308ce36
+[I 2026-05-01 10:07:45.825 ServerApp] Connecting to kernel 13c69650-3ebf-41d5-bbff-73de8d798656.
+[I 2026-05-01 10:07:45.825 ServerApp] Restoring connection for 13c69650-3ebf-41d5-bbff-73de8d798656:f38c4b55-b314-41a6-b1d1-5b40e308ce36
+[I 2026-05-01 10:10:05.449 ServerApp] Starting buffering for 13c69650-3ebf-41d5-bbff-73de8d798656:f38c4b55-b314-41a6-b1d1-5b40e308ce36
+[I 2026-05-01 12:33:41.825 ServerApp] Connecting to kernel 13c69650-3ebf-41d5-bbff-73de8d798656.
+[I 2026-05-01 12:33:41.826 ServerApp] Restoring connection for 13c69650-3ebf-41d5-bbff-73de8d798656:f38c4b55-b314-41a6-b1d1-5b40e308ce36
+[I 2026-05-01 12:36:03.083 ServerApp] Starting buffering for 13c69650-3ebf-41d5-bbff-73de8d798656:f38c4b55-b314-41a6-b1d1-5b40e308ce36
+^C[I 2026-05-01 12:36:19.576 ServerApp] interrupted
+[I 2026-05-01 12:36:19.577 ServerApp] Serving notebooks from local directory: /home/jovyan
+    1 active kernel
+    Jupyter Server 2.8.0 is running at:
+    http://52738ca07e7b:8888/lab?token=43174f4f3e79236137e7e6ab4917e2e1e3993d4a39df454c
+        http://127.0.0.1:8888/lab?token=43174f4f3e79236137e7e6ab4917e2e1e3993d4a39df454c
+Shutdown this Jupyter server (y/[n])? [I 2026-05-01 12:36:24.581 ServerApp] No answer for 5s:
+[I 2026-05-01 12:36:24.581 ServerApp] resuming operation...
+y
+^C[I 2026-05-01 12:36:57.647 ServerApp] interrupted
+[I 2026-05-01 12:36:57.649 ServerApp] Serving notebooks from local directory: /home/jovyan
+    1 active kernel
+    Jupyter Server 2.8.0 is running at:
+    http://52738ca07e7b:8888/lab?token=43174f4f3e79236137e7e6ab4917e2e1e3993d4a39df454c
+        http://127.0.0.1:8888/lab?token=43174f4f3e79236137e7e6ab4917e2e1e3993d4a39df454c
+Shutdown this Jupyter server (y/[n])? y
+[C 2026-05-01 12:36:58.866 ServerApp] Shutdown confirmed
+[I 2026-05-01 12:36:58.868 ServerApp] Shutting down 9 extensions
+[I 2026-05-01 12:36:58.869 ServerApp] Shutting down 1 kernel
+[I 2026-05-01 12:36:58.871 ServerApp] Kernel shutdown: 13c69650-3ebf-41d5-bbff-73de8d798656
+.
+D:\Big data 02\Tp09_Final>
+
+................................................................................................
+.................................................................................................
+
+Microsoft Windows [Version 10.0.26100.2033]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Admin>docker ps
+CONTAINER ID   IMAGE                                                    COMMAND                  CREATED             STATUS                       PORTS                                            NAMES
+02def71af660   jupyter/pyspark-notebook                                 "tini -g -- start-no…"   About an hour ago   Up About an hour (healthy)   4040/tcp, 0.0.0.0:8888->8888/tcp                 hungry_lumiere
+c595e8743e74   bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8          "/entrypoint.sh /run…"   5 days ago          Up About an hour (healthy)   9864/tcp                                         datanode
+3033bba5c95a   bde2020/hadoop-resourcemanager:2.0.0-hadoop3.2.1-java8   "/entrypoint.sh /run…"   5 days ago          Up About an hour (healthy)   8088/tcp                                         resourcemanager
+6a6ff623d0df   bde2020/hadoop-historyserver:2.0.0-hadoop3.2.1-java8     "/entrypoint.sh /run…"   5 days ago          Up About an hour (healthy)   8188/tcp                                         historyserver
+e1e1739ec362   bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8          "/entrypoint.sh /run…"   5 days ago          Up About an hour (healthy)   0.0.0.0:9000->9000/tcp, 0.0.0.0:9870->9870/tcp   namenode
+6195fdad6b9f   bde2020/hadoop-nodemanager:2.0.0-hadoop3.2.1-java8       "/entrypoint.sh /run…"   5 days ago          Up About an hour (healthy)   8042/tcp                                         nodemanager
+
+C:\Users\Admin>docker exec -it <container_id> bash
+The system cannot find the file specified.
+
+C:\Users\Admin>docker exec -it 02def71af660 bash
+(base) jovyan@02def71af660:~$ apt update
+apt install netcat -y
+nc -lk 9999
+Reading package lists... Done
+E: List directory /var/lib/apt/lists/partial is missing. - Acquire (13: Permission denied)
+E: Could not open lock file /var/lib/dpkg/lock-frontend - open (13: Permission denied)
+E: Unable to acquire the dpkg frontend lock (/var/lib/dpkg/lock-frontend), are you root?
+bash: nc: command not found
+(base) jovyan@02def71af660:~$ exit
+exit
+
+C:\Users\Admin>docker exec -it --user root 02def71af660 bash
+(base) root@02def71af660:~# apt update
+apt install netcat -y
+Get:1 http://archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+Get:2 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Get:3 http://archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:4 http://security.ubuntu.com/ubuntu jammy-security/multiverse amd64 Packages [61.6 kB]
+Get:5 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [3,913 kB]
+Get:6 http://archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:7 http://archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1,792 kB]
+Get:8 http://archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [266 kB]
+Get:9 http://archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [17.5 MB]
+Get:10 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1,293 kB]
+Get:11 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [6,995 kB]
+Get:12 http://archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [164 kB]
+Get:13 http://archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [86.0 kB]
+Get:14 http://archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [7,245 kB]
+Get:15 http://archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4,245 kB]
+Get:16 http://archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1,601 kB]
+Get:17 http://archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [82.8 kB]
+Get:18 http://archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [35.6 kB]
+Fetched 45.9 MB in 46s (1,006 kB/s)
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+153 packages can be upgraded. Run 'apt list --upgradable' to see them.
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  netcat-openbsd
+The following NEW packages will be installed:
+  netcat netcat-openbsd
+0 upgraded, 2 newly installed, 0 to remove and 153 not upgraded.
+Need to get 41.4 kB of archives.
+After this operation, 126 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu jammy/main amd64 netcat-openbsd amd64 1.218-4ubuntu1 [39.4 kB]
+Get:2 http://archive.ubuntu.com/ubuntu jammy/universe amd64 netcat all 1.218-4ubuntu1 [2,044 B]
+Fetched 41.4 kB in 0s (307 kB/s)
+debconf: delaying package configuration, since apt-utils is not installed
+Selecting previously unselected package netcat-openbsd.
+(Reading database ... 50087 files and directories currently installed.)
+Preparing to unpack .../netcat-openbsd_1.218-4ubuntu1_amd64.deb ...
+Unpacking netcat-openbsd (1.218-4ubuntu1) ...
+Selecting previously unselected package netcat.
+Preparing to unpack .../netcat_1.218-4ubuntu1_all.deb ...
+Unpacking netcat (1.218-4ubuntu1) ...
+Setting up netcat-openbsd (1.218-4ubuntu1) ...
+update-alternatives: using /bin/nc.openbsd to provide /bin/nc (nc) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/nc.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+update-alternatives: warning: skip creation of /usr/share/man/man1/netcat.1.gz because associated file /usr/share/man/man1/nc_openbsd.1.gz (of link group nc) doesn't exist
+Setting up netcat (1.218-4ubuntu1) ...
+(base) root@02def71af660:~# nc -lk 9999
+hello spark
+hello world
+hello spark
+hello world
+spark test
+hello spark
+hello spark
+spark streaming
+hello world
+
+
+.....................................................................................................
+......................................................................................................
+
+Microsoft Windows [Version 10.0.26100.2033]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Admin>docker run -it -p 8888:8888 jupyter/pyspark-notebook
+Entered start.sh with args: jupyter lab
+Running hooks in: /usr/local/bin/start-notebook.d as uid: 1000 gid: 100
+Done running hooks in: /usr/local/bin/start-notebook.d
+Running hooks in: /usr/local/bin/before-notebook.d as uid: 1000 gid: 100
+Sourcing shell script: /usr/local/bin/before-notebook.d/spark-config.sh
+Done running hooks in: /usr/local/bin/before-notebook.d
+Executing the command: jupyter lab
+[I 2026-05-06 15:37:47.932 ServerApp] Package jupyterlab took 0.0000s to import
+[I 2026-05-06 15:37:48.065 ServerApp] Package jupyter_lsp took 0.1315s to import
+[W 2026-05-06 15:37:48.065 ServerApp] A `_jupyter_server_extension_points` function was not found in jupyter_lsp. Instead, a `_jupyter_server_extension_paths` function was found and will be used for now. This function name will be deprecated in future releases of Jupyter Server.
+[I 2026-05-06 15:37:48.105 ServerApp] Package jupyter_server_mathjax took 0.0399s to import
+[I 2026-05-06 15:37:48.232 ServerApp] Package jupyter_server_terminals took 0.1264s to import
+[I 2026-05-06 15:37:48.723 ServerApp] Package jupyterlab_git took 0.4896s to import
+[I 2026-05-06 15:37:48.832 ServerApp] Package nbclassic took 0.1084s to import
+[W 2026-05-06 15:37:48.866 ServerApp] A `_jupyter_server_extension_points` function was not found in nbclassic. Instead, a `_jupyter_server_extension_paths` function was found and will be used for now. This function name will be deprecated in future releases of Jupyter Server.
+[I 2026-05-06 15:37:48.867 ServerApp] Package nbdime took 0.0000s to import
+[I 2026-05-06 15:37:48.867 ServerApp] Package notebook took 0.0000s to import
+[I 2026-05-06 15:37:48.875 ServerApp] Package notebook_shim took 0.0000s to import
+[W 2026-05-06 15:37:48.875 ServerApp] A `_jupyter_server_extension_points` function was not found in notebook_shim. Instead, a `_jupyter_server_extension_paths` function was found and will be used for now. This function name will be deprecated in future releases of Jupyter Server.
+[I 2026-05-06 15:37:48.882 ServerApp] jupyter_lsp | extension was successfully linked.
+[I 2026-05-06 15:37:48.891 ServerApp] jupyter_server_mathjax | extension was successfully linked.
+[I 2026-05-06 15:37:48.900 ServerApp] jupyter_server_terminals | extension was successfully linked.
+[I 2026-05-06 15:37:48.907 ServerApp] jupyterlab | extension was successfully linked.
+[I 2026-05-06 15:37:48.907 ServerApp] jupyterlab_git | extension was successfully linked.
+[I 2026-05-06 15:37:48.912 ServerApp] nbclassic | extension was successfully linked.
+[I 2026-05-06 15:37:48.912 ServerApp] nbdime | extension was successfully linked.
+[I 2026-05-06 15:37:48.919 ServerApp] notebook | extension was successfully linked.
+[I 2026-05-06 15:37:48.921 ServerApp] Writing Jupyter server cookie secret to /home/jovyan/.local/share/jupyter/runtime/jupyter_cookie_secret
+[I 2026-05-06 15:37:51.170 ServerApp] notebook_shim | extension was successfully linked.
+[I 2026-05-06 15:37:51.381 ServerApp] notebook_shim | extension was successfully loaded.
+[I 2026-05-06 15:37:51.384 ServerApp] jupyter_lsp | extension was successfully loaded.
+[I 2026-05-06 15:37:51.385 ServerApp] jupyter_server_mathjax | extension was successfully loaded.
+[I 2026-05-06 15:37:51.386 ServerApp] jupyter_server_terminals | extension was successfully loaded.
+[I 2026-05-06 15:37:51.655 LabApp] JupyterLab extension loaded from /opt/conda/lib/python3.11/site-packages/jupyterlab
+[I 2026-05-06 15:37:51.655 LabApp] JupyterLab application directory is /opt/conda/share/jupyter/lab
+[I 2026-05-06 15:37:51.656 LabApp] Extension Manager is 'pypi'.
+[I 2026-05-06 15:37:51.660 ServerApp] jupyterlab | extension was successfully loaded.
+[I 2026-05-06 15:37:51.666 ServerApp] jupyterlab_git | extension was successfully loaded.
+
+  _   _          _      _
+ | | | |_ __  __| |__ _| |_ ___
+ | |_| | '_ \/ _` / _` |  _/ -_)
+  \___/| .__/\__,_\__,_|\__\___|
+       |_|
+
+Read the migration plan to Notebook 7 to learn about the new features and the actions to take if you are using extensions.
+
+https://jupyter-notebook.readthedocs.io/en/latest/migrate_to_notebook7.html
+
+Please note that updating to Notebook 7 might break some of your extensions.
+
+[I 2026-05-06 15:37:51.773 ServerApp] nbclassic | extension was successfully loaded.
+[I 2026-05-06 15:37:52.477 ServerApp] nbdime | extension was successfully loaded.
+[I 2026-05-06 15:37:52.481 ServerApp] notebook | extension was successfully loaded.
+[I 2026-05-06 15:37:52.481 ServerApp] Serving notebooks from local directory: /home/jovyan
+[I 2026-05-06 15:37:52.481 ServerApp] Jupyter Server 2.8.0 is running at:
+[I 2026-05-06 15:37:52.481 ServerApp] http://02def71af660:8888/lab?token=8f870b6e1eba3b49d8e1bd9fab8dd831cfde2ff620290c29
+[I 2026-05-06 15:37:52.482 ServerApp]     http://127.0.0.1:8888/lab?token=8f870b6e1eba3b49d8e1bd9fab8dd831cfde2ff620290c29
+[I 2026-05-06 15:37:52.482 ServerApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+[C 2026-05-06 15:37:52.496 ServerApp]
+
+    To access the server, open this file in a browser:
+        file:///home/jovyan/.local/share/jupyter/runtime/jpserver-7-open.html
+    Or copy and paste one of these URLs:
+        http://02def71af660:8888/lab?token=8f870b6e1eba3b49d8e1bd9fab8dd831cfde2ff620290c29
+        http://127.0.0.1:8888/lab?token=8f870b6e1eba3b49d8e1bd9fab8dd831cfde2ff620290c29
+[I 2026-05-06 15:37:56.099 ServerApp] Skipped non-installed server(s): bash-language-server, dockerfile-language-server-nodejs, javascript-typescript-langserver, jedi-language-server, julia-language-server, pyright, python-language-server, python-lsp-server, r-languageserver, sql-language-server, texlab, typescript-language-server, unified-language-server, vscode-css-languageserver-bin, vscode-html-languageserver-bin, vscode-json-languageserver-bin, yaml-language-server
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[W 2026-05-06 15:39:27.969 LabApp] The extension "nbdime-jupyterlab" is outdated.
+
+[I 2026-05-06 15:39:27.970 LabApp] Build is up to date
+[I 2026-05-06 15:39:53.401 ServerApp] Creating new notebook in
+[I 2026-05-06 15:39:53.498 ServerApp] Writing notebook-signing key to /home/jovyan/.local/share/jupyter/notebook_secret
+[I 2026-05-06 15:39:54.615 ServerApp] Kernel started: 1a7c7d9d-cd13-4483-af5f-636ab2233730
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[I 2026-05-06 15:39:55.474 ServerApp] Connecting to kernel 1a7c7d9d-cd13-4483-af5f-636ab2233730.
+[I 2026-05-06 15:39:55.493 ServerApp] Connecting to kernel 1a7c7d9d-cd13-4483-af5f-636ab2233730.
+[I 2026-05-06 15:39:55.519 ServerApp] Connecting to kernel 1a7c7d9d-cd13-4483-af5f-636ab2233730.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/05/06 15:40:39 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+[I 2026-05-06 15:41:53.931 ServerApp] Saving file at /Untitled.ipynb
+[I 2026-05-06 16:39:36.966 ServerApp] Kernel restarted: 1a7c7d9d-cd13-4483-af5f-636ab2233730
+[I 2026-05-06 16:39:36.972 ServerApp] Starting buffering for 1a7c7d9d-cd13-4483-af5f-636ab2233730:21d48db2-17ed-4833-bf46-6e946b38db39
+[I 2026-05-06 16:39:36.979 ServerApp] Connecting to kernel 1a7c7d9d-cd13-4483-af5f-636ab2233730.
+[I 2026-05-06 16:39:36.979 ServerApp] Restoring connection for 1a7c7d9d-cd13-4483-af5f-636ab2233730:21d48db2-17ed-4833-bf46-6e946b38db39
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[I 2026-05-06 16:42:26.465 ServerApp] Creating new notebook in
+[I 2026-05-06 16:42:26.661 ServerApp] Kernel started: 5d9ffeb5-c86a-4e9a-a536-e5f3e21ddcbb
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[I 2026-05-06 16:42:27.314 ServerApp] Connecting to kernel 5d9ffeb5-c86a-4e9a-a536-e5f3e21ddcbb.
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/05/06 16:42:42 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/05/06 16:42:45 WARN TextSocketSourceProvider: The socket source should not be used for production applications! It does not support recovery.
+26/05/06 16:42:47 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-3a845c55-c078-4004-9a07-704ff9fc55de. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/05/06 16:42:47 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/05/06 16:42:48 ERROR MicroBatchExecution: Query [id = e44cdf82-01d2-48dd-ac11-5fcb62c075c8, runId = 0d935370-2613-4bdb-8e22-41722dbc4e0a] terminated with error
+java.net.ConnectException: Connection refused
+        at java.base/sun.nio.ch.Net.connect0(Native Method)
+        at java.base/sun.nio.ch.Net.connect(Net.java:579)
+        at java.base/sun.nio.ch.Net.connect(Net.java:568)
+        at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:593)
+        at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+        at java.base/java.net.Socket.connect(Socket.java:633)
+        at java.base/java.net.Socket.connect(Socket.java:583)
+        at java.base/java.net.Socket.<init>(Socket.java:507)
+        at java.base/java.net.Socket.<init>(Socket.java:287)
+        at org.apache.spark.sql.execution.streaming.sources.TextSocketMicroBatchStream.initialize(TextSocketMicroBatchStream.scala:71)
+        at org.apache.spark.sql.execution.streaming.sources.TextSocketMicroBatchStream.planInputPartitions(TextSocketMicroBatchStream.scala:117)
+        at org.apache.spark.sql.execution.datasources.v2.MicroBatchScanExec.inputPartitions$lzycompute(MicroBatchScanExec.scala:46)
+        at org.apache.spark.sql.execution.datasources.v2.MicroBatchScanExec.inputPartitions(MicroBatchScanExec.scala:46)
+        at org.apache.spark.sql.execution.datasources.v2.DataSourceV2ScanExecBase.supportsColumnar(DataSourceV2ScanExecBase.scala:179)
+        at org.apache.spark.sql.execution.datasources.v2.DataSourceV2ScanExecBase.supportsColumnar$(DataSourceV2ScanExecBase.scala:175)
+        at org.apache.spark.sql.execution.datasources.v2.MicroBatchScanExec.supportsColumnar(MicroBatchScanExec.scala:29)
+        at org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy.apply(DataSourceV2Strategy.scala:157)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$1(QueryPlanner.scala:63)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:491)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.execution.QueryExecution$.createSparkPlan(QueryExecution.scala:496)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$sparkPlan$1(QueryExecution.scala:171)
+        at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:138)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:219)
+        at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:219)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:218)
+        at org.apache.spark.sql.execution.QueryExecution.sparkPlan$lzycompute(QueryExecution.scala:171)
+        at org.apache.spark.sql.execution.QueryExecution.sparkPlan(QueryExecution.scala:164)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executedPlan$1(QueryExecution.scala:186)
+        at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:138)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:219)
+        at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:219)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:218)
+        at org.apache.spark.sql.execution.QueryExecution.executedPlan$lzycompute(QueryExecution.scala:186)
+        at org.apache.spark.sql.execution.QueryExecution.executedPlan(QueryExecution.scala:179)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$15(MicroBatchExecution.scala:720)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:708)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249)
+        at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289)
+        at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+        at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211)
+[I 2026-05-06 16:44:26.939 ServerApp] Saving file at /Untitled1.ipynb
+[I 2026-05-06 16:50:28.929 ServerApp] Saving file at /Untitled1.ipynb
+26/05/06 16:51:01 WARN TextSocketSourceProvider: The socket source should not be used for production applications! It does not support recovery.
+26/05/06 16:51:02 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-6a285aad-d3e5-45ad-b505-2ac7fc3427b6. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/05/06 16:51:02 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/05/06 16:51:02 ERROR MicroBatchExecution: Query [id = 2aac9378-40b6-43f8-b546-0a260779773f, runId = 4f6eb3a1-f285-4e3d-ad93-fc30e6d53404] terminated with error
+java.net.ConnectException: Connection refused
+        at java.base/sun.nio.ch.Net.connect0(Native Method)
+        at java.base/sun.nio.ch.Net.connect(Net.java:579)
+        at java.base/sun.nio.ch.Net.connect(Net.java:568)
+        at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:593)
+        at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+        at java.base/java.net.Socket.connect(Socket.java:633)
+        at java.base/java.net.Socket.connect(Socket.java:583)
+        at java.base/java.net.Socket.<init>(Socket.java:507)
+        at java.base/java.net.Socket.<init>(Socket.java:287)
+        at org.apache.spark.sql.execution.streaming.sources.TextSocketMicroBatchStream.initialize(TextSocketMicroBatchStream.scala:71)
+        at org.apache.spark.sql.execution.streaming.sources.TextSocketMicroBatchStream.planInputPartitions(TextSocketMicroBatchStream.scala:117)
+        at org.apache.spark.sql.execution.datasources.v2.MicroBatchScanExec.inputPartitions$lzycompute(MicroBatchScanExec.scala:46)
+        at org.apache.spark.sql.execution.datasources.v2.MicroBatchScanExec.inputPartitions(MicroBatchScanExec.scala:46)
+        at org.apache.spark.sql.execution.datasources.v2.DataSourceV2ScanExecBase.supportsColumnar(DataSourceV2ScanExecBase.scala:179)
+        at org.apache.spark.sql.execution.datasources.v2.DataSourceV2ScanExecBase.supportsColumnar$(DataSourceV2ScanExecBase.scala:175)
+        at org.apache.spark.sql.execution.datasources.v2.MicroBatchScanExec.supportsColumnar(MicroBatchScanExec.scala:29)
+        at org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy.apply(DataSourceV2Strategy.scala:157)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$1(QueryPlanner.scala:63)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:491)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.execution.QueryExecution$.createSparkPlan(QueryExecution.scala:496)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$sparkPlan$1(QueryExecution.scala:171)
+        at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:138)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:219)
+        at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:219)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:218)
+        at org.apache.spark.sql.execution.QueryExecution.sparkPlan$lzycompute(QueryExecution.scala:171)
+        at org.apache.spark.sql.execution.QueryExecution.sparkPlan(QueryExecution.scala:164)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executedPlan$1(QueryExecution.scala:186)
+        at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:138)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:219)
+        at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:219)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:218)
+        at org.apache.spark.sql.execution.QueryExecution.executedPlan$lzycompute(QueryExecution.scala:186)
+        at org.apache.spark.sql.execution.QueryExecution.executedPlan(QueryExecution.scala:179)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$15(MicroBatchExecution.scala:720)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:708)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249)
+        at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289)
+        at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+        at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211)
+[I 2026-05-06 16:52:29.927 ServerApp] Saving file at /Untitled1.ipynb
+26/05/06 16:54:56 WARN TextSocketSourceProvider: The socket source should not be used for production applications! It does not support recovery.
+26/05/06 16:54:56 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-7b231ebc-7b7b-417d-8e24-050b3eead289. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/05/06 16:54:56 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+26/05/06 16:54:56 ERROR MicroBatchExecution: Query [id = d5a9bc32-afa5-403e-a578-57e6a976e665, runId = 14e3615e-ca3c-46e1-b542-85f673b0c9c1] terminated with error
+java.net.ConnectException: Connection refused
+        at java.base/sun.nio.ch.Net.connect0(Native Method)
+        at java.base/sun.nio.ch.Net.connect(Net.java:579)
+        at java.base/sun.nio.ch.Net.connect(Net.java:568)
+        at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:593)
+        at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:327)
+        at java.base/java.net.Socket.connect(Socket.java:633)
+        at java.base/java.net.Socket.connect(Socket.java:583)
+        at java.base/java.net.Socket.<init>(Socket.java:507)
+        at java.base/java.net.Socket.<init>(Socket.java:287)
+        at org.apache.spark.sql.execution.streaming.sources.TextSocketMicroBatchStream.initialize(TextSocketMicroBatchStream.scala:71)
+        at org.apache.spark.sql.execution.streaming.sources.TextSocketMicroBatchStream.planInputPartitions(TextSocketMicroBatchStream.scala:117)
+        at org.apache.spark.sql.execution.datasources.v2.MicroBatchScanExec.inputPartitions$lzycompute(MicroBatchScanExec.scala:46)
+        at org.apache.spark.sql.execution.datasources.v2.MicroBatchScanExec.inputPartitions(MicroBatchScanExec.scala:46)
+        at org.apache.spark.sql.execution.datasources.v2.DataSourceV2ScanExecBase.supportsColumnar(DataSourceV2ScanExecBase.scala:179)
+        at org.apache.spark.sql.execution.datasources.v2.DataSourceV2ScanExecBase.supportsColumnar$(DataSourceV2ScanExecBase.scala:175)
+        at org.apache.spark.sql.execution.datasources.v2.MicroBatchScanExec.supportsColumnar(MicroBatchScanExec.scala:29)
+        at org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy.apply(DataSourceV2Strategy.scala:157)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$1(QueryPlanner.scala:63)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:491)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$3(QueryPlanner.scala:78)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:196)
+        at scala.collection.TraversableOnce$folder$1.apply(TraversableOnce.scala:194)
+        at scala.collection.Iterator.foreach(Iterator.scala:943)
+        at scala.collection.Iterator.foreach$(Iterator.scala:943)
+        at scala.collection.AbstractIterator.foreach(Iterator.scala:1431)
+        at scala.collection.TraversableOnce.foldLeft(TraversableOnce.scala:199)
+        at scala.collection.TraversableOnce.foldLeft$(TraversableOnce.scala:192)
+        at scala.collection.AbstractIterator.foldLeft(Iterator.scala:1431)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.$anonfun$plan$2(QueryPlanner.scala:75)
+        at scala.collection.Iterator$$anon$11.nextCur(Iterator.scala:486)
+        at scala.collection.Iterator$$anon$11.hasNext(Iterator.scala:492)
+        at org.apache.spark.sql.catalyst.planning.QueryPlanner.plan(QueryPlanner.scala:93)
+        at org.apache.spark.sql.execution.SparkStrategies.plan(SparkStrategies.scala:70)
+        at org.apache.spark.sql.execution.QueryExecution$.createSparkPlan(QueryExecution.scala:496)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$sparkPlan$1(QueryExecution.scala:171)
+        at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:138)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:219)
+        at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:219)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:218)
+        at org.apache.spark.sql.execution.QueryExecution.sparkPlan$lzycompute(QueryExecution.scala:171)
+        at org.apache.spark.sql.execution.QueryExecution.sparkPlan(QueryExecution.scala:164)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executedPlan$1(QueryExecution.scala:186)
+        at org.apache.spark.sql.catalyst.QueryPlanningTracker.measurePhase(QueryPlanningTracker.scala:138)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$2(QueryExecution.scala:219)
+        at org.apache.spark.sql.execution.QueryExecution$.withInternalError(QueryExecution.scala:546)
+        at org.apache.spark.sql.execution.QueryExecution.$anonfun$executePhase$1(QueryExecution.scala:219)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.QueryExecution.executePhase(QueryExecution.scala:218)
+        at org.apache.spark.sql.execution.QueryExecution.executedPlan$lzycompute(QueryExecution.scala:186)
+        at org.apache.spark.sql.execution.QueryExecution.executedPlan(QueryExecution.scala:179)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runBatch$15(MicroBatchExecution.scala:720)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runBatch(MicroBatchExecution.scala:708)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$2(MicroBatchExecution.scala:286)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken(ProgressReporter.scala:427)
+        at org.apache.spark.sql.execution.streaming.ProgressReporter.reportTimeTaken$(ProgressReporter.scala:425)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.reportTimeTaken(StreamExecution.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.$anonfun$runActivatedStream$1(MicroBatchExecution.scala:249)
+        at org.apache.spark.sql.execution.streaming.ProcessingTimeExecutor.execute(TriggerExecutor.scala:67)
+        at org.apache.spark.sql.execution.streaming.MicroBatchExecution.runActivatedStream(MicroBatchExecution.scala:239)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.$anonfun$runStream$1(StreamExecution.scala:311)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.sql.SparkSession.withActive(SparkSession.scala:900)
+        at org.apache.spark.sql.execution.streaming.StreamExecution.org$apache$spark$sql$execution$streaming$StreamExecution$$runStream(StreamExecution.scala:289)
+        at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.$anonfun$run$1(StreamExecution.scala:211)
+        at scala.runtime.java8.JFunction0$mcV$sp.apply(JFunction0$mcV$sp.java:23)
+        at org.apache.spark.JobArtifactSet$.withActiveJobArtifactState(JobArtifactSet.scala:94)
+        at org.apache.spark.sql.execution.streaming.StreamExecution$$anon$1.run(StreamExecution.scala:211)
+[I 2026-05-06 16:56:30.931 ServerApp] Saving file at /Untitled1.ipynb
+26/05/06 17:00:38 WARN TextSocketSourceProvider: The socket source should not be used for production applications! It does not support recovery.
+26/05/06 17:00:38 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-f3ce73f9-02e3-4995-a643-b546577c44eb. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/05/06 17:00:38 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++----+-----+
+|word|count|
++----+-----+
++----+-----+
+
+-------------------------------------------
+Batch: 1
+-------------------------------------------
++-----+-----+
+| word|count|
++-----+-----+
+|hello|    1|
+|spark|    1|
++-----+-----+
+
+-------------------------------------------
+Batch: 2
+-------------------------------------------
++-----+-----+
+| word|count|
++-----+-----+
+|hello|    2|
+|spark|    1|
+|world|    1|
++-----+-----+
+
+[I 2026-05-06 17:02:31.949 ServerApp] Saving file at /Untitled1.ipynb
+[I 2026-05-06 17:04:31.993 ServerApp] Saving file at /Untitled1.ipynb
+[I 2026-05-06 17:07:14.263 ServerApp] Kernel interrupted: 5d9ffeb5-c86a-4e9a-a536-e5f3e21ddcbb
+[I 2026-05-06 17:07:21.787 ServerApp] Kernel interrupted: 5d9ffeb5-c86a-4e9a-a536-e5f3e21ddcbb
+26/05/06 17:07:51 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-554b6104-6489-412b-9e5a-1dfd9286f838. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/05/06 17:07:51 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++----+-----+
+|word|count|
++----+-----+
++----+-----+
+
+[I 2026-05-06 17:08:33.935 ServerApp] Saving file at /Untitled1.ipynb
+-------------------------------------------
+Batch: 3
+-------------------------------------------
++-----+-----+
+| word|count|
++-----+-----+
+|hello|    3|
+|spark|    2|
+|world|    1|
++-----+-----+
+
+-------------------------------------------
+Batch: 4
+-------------------------------------------
++-----+-----+
+| word|count|
++-----+-----+
+|hello|    4|
+|spark|    2|
+|world|    2|
++-----+-----+
+
+[I 2026-05-06 17:13:32.265 ServerApp] Kernel interrupted: 5d9ffeb5-c86a-4e9a-a536-e5f3e21ddcbb
+26/05/06 17:13:55 WARN ResolveWriteToStream: Temporary checkpoint location created which is deleted normally when the query didn't fail: /tmp/temporary-c0b8dd4c-71e9-4f9f-9392-9c374189f162. If it's required to delete it under any circumstances, please set spark.sql.streaming.forceDeleteTempCheckpointLocation to true. Important to know deleting temp checkpoint folder is best effort.
+26/05/06 17:13:55 WARN ResolveWriteToStream: spark.sql.adaptive.enabled is not supported in streaming DataFrames/Datasets and will be disabled.
+-------------------------------------------
+Batch: 0
+-------------------------------------------
++----+-----+
+|word|count|
++----+-----+
++----+-----+
+
+[I 2026-05-06 17:14:36.931 ServerApp] Saving file at /Untitled1.ipynb
+-------------------------------------------
+Batch: 5
+-------------------------------------------
++-----+-----+
+| word|count|
++-----+-----+
+|hello|    4|
+|spark|    3|
+|world|    2|
+| test|    1|
++-----+-----+
+
+-------------------------------------------
+Batch: 6
+-------------------------------------------
++-----+-----+
+| word|count|
++-----+-----+
+|hello|    5|
+|spark|    4|
+|world|    2|
+| test|    1|
++-----+-----+
+
+-------------------------------------------
+Batch: 7
+-------------------------------------------
++---------+-----+
+|     word|count|
++---------+-----+
+|    hello|    6|
+|streaming|    1|
+|    spark|    6|
+|    world|    2|
+|     test|    1|
++---------+-----+
+
+-------------------------------------------
+Batch: 8
+-------------------------------------------
++---------+-----+
+|     word|count|
++---------+-----+
+|    hello|    7|
+|streaming|    1|
+|    spark|    6|
+|    world|    3|
+|     test|    1|
++---------+-----+
+
+[I 2026-05-06 17:22:38.934 ServerApp] Saving file at /Untitled1.ipynb
+[I 2026-05-06 18:54:05.923 ServerApp] Saving file at /Untitled1.ipynb

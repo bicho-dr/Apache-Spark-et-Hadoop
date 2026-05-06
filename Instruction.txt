@@ -1,0 +1,55 @@
+ 1. Démarrage du cluster Hadoop
+
+```bash
+docker start hadoop-master hadoop-worker1 hadoop-worker2
+```
+
+## 🔧 2. الدخول إلى الماستر (master container)
+
+```bash
+docker exec -it hadoop-master bash
+```
+
+## 🔧 3. تشغيل خدمات Hadoop
+
+```bash
+./start-hadoop.sh
+```
+
+## 🔍 4. التحقق من تشغيل الخدمات
+
+```bash
+jps
+
+5. إنشاء ملف وتجهيزه في HDFS
+
+### إنشاء ملف محلي:
+
+```bash
+echo "Hello Spark Wordcount Hello Hadoop" > file1.txt
+```
+
+### رفع الملف إلى HDFS:
+
+```bash
+hdfs dfs -put file1.txt
+```
+
+---
+
+## 📥 6. تشغيل Spark Batch (Scala / RDD)
+
+```scala
+val lines = sc.textFile("file1.txt")
+val words = lines.flatMap(_.split("\\s+"))
+val wc = words.map(w => (w, 1)).reduceByKey(_ + _)
+wc.saveAsTextFile("file1.count")
+```
+
+---
+
+## 📤 7. تحميل النتائج من HDFS
+
+```bash
+hdfs dfs -get file1.count
+
